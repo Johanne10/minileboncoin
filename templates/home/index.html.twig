@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h1>Annonces récentes</h1>
+
+  {% if ads is empty %}
+    <p>Aucune annonce publiée pour le moment.</p>
+  {% else %}
+    <div class="list-group">
+      {% for ad in ads %}
+        <div class="list-group-item">
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ ad.title }}</h5>
+            <small>{{ ad.createdAt|date('d/m/Y H:i') }}</small>
+          </div>
+          <p class="mb-1">{{ ad.city }} — {{ ad.price }} €</p>
+          <small>Catégorie : {{ ad.category.name }}</small>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

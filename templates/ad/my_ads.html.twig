@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes annonces{% endblock %}
+
+{% block body %}
+<h1>Mes annonces</h1>
+
+{% if ads is empty %}
+  <p>Tu n’as encore publié aucune annonce.</p>
+{% else %}
+  <table class="table mt-4">
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Ville</th>
+        <th>Prix</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ad in ads %}
+        <tr>
+          <td>{{ ad.title }}</td>
+          <td>{{ ad.city }}</td>
+          <td>{{ ad.price }} €</td>
+          <td>
+            {% if ad.isPublished %}
+              <span class="badge bg-success">Publiée</span>
+            {% else %}
+              <span class="badge bg-warning text-dark">En attente</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ path('app_ad_show', {id: ad.id}) }}" class="btn btn-sm btn-secondary">Voir</a>
+            <a href="{{ path('app_ad_edit', {id: ad.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

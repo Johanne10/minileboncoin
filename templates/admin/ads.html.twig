@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin - Annonces{% endblock %}
+
+{% block body %}
+<h1>Admin - Modération des annonces</h1>
+
+<h2>Annonces en attente</h2>
+{% if pendingAds is empty %}
+    <p>Aucune annonce en attente.</p>
+{% else %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Ville</th>
+            <th>Prix</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for ad in pendingAds %}
+        <tr>
+            <td>{{ ad.title }}</td>
+            <td>{{ ad.author.email }}</td>
+            <td>{{ ad.city }}</td>
+            <td>{{ ad.price }} €</td>
+            <td>
+                <form method="post" action="{{ path('admin_ads_toggle', {id: ad.id}) }}">
+                    <button class="btn btn-success btn-sm" type="submit">Publier</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<hr>
+
+<h2>Annonces publiées</h2>
+{% if publishedAds is empty %}
+    <p>Aucune annonce publiée.</p>
+{% else %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Ville</th>
+            <th>Prix</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for ad in publishedAds %}
+        <tr>
+            <td>{{ ad.title }}</td>
+            <td>{{ ad.author.email }}</td>
+            <td>{{ ad.city }}</td>
+            <td>{{ ad.price }} €</td>
+            <td>
+                <form method="post" action="{{ path('admin_ads_toggle', {id: ad.id}) }}">
+                    <button class="btn btn-warning btn-sm" type="submit">Dépublier</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
