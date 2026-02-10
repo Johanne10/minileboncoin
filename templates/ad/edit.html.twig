@@ -1,13 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Ad{% endblock %}
+{% block title %}Modifier l'annonce{% endblock %}
 
 {% block body %}
-    <h1>Edit Ad</h1>
+    <h1>Modifier l'annonce</h1>
 
-    {{ include('ad/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('ad/_form.html.twig', { form: form, button_label: 'Enregistrer' }) }}
 
-    <a href="{{ path('app_ad_index') }}">back to list</a>
+    <div class="mt-3 d-flex gap-2">
+        <a class="btn btn-secondary" href="{{ path('app_ad_my_ads') }}">Retour</a>
 
-    {{ include('ad/_delete_form.html.twig') }}
+        {{ include('ad/_delete_form.html.twig', { ad: ad }) }}
+    </div>
 {% endblock %}

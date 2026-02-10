@@ -47,3 +47,4 @@ Un administrateur dispose d’une interface dédiée pour modérer les annonces 
 
 Je voulais faire une meilleure page d'acceuil avec les annonces publiées, une barre de recherche et les différentes annonces avec les catégories mais j'ai rencontré des difficultés dans ma gestion des authentifications et des gestions des routes entre elles. Je me suis un peu perdue dans ma structure car je n'avais de plan concret quand je me suis lancée dans le projet.
 
+

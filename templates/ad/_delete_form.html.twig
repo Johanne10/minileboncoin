@@ -1,13 +1,6 @@
-{{ form_start(form, { action: path('app_ad_new'), method: 'POST' }) }}
-    {{ form_errors(form) }}
-
-    {{ form_row(form.title) }}
-    {{ form_row(form.description) }}
-    {{ form_row(form.price) }}
-    {{ form_row(form.city) }}
-    {{ form_row(form.category) }}
-
-    <button class="btn btn-primary" type="submit">
-        {{ button_label|default('Save') }}
-    </button>
-{{ form_end(form) }}
+<form method="post"
+      action="{{ path('app_ad_delete', {'id': ad.id}) }}"
+      onsubmit="return confirm('Confirmer la suppression ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ ad.id) }}">
+    <button class="btn btn-danger">Supprimer</button>
+</form>
